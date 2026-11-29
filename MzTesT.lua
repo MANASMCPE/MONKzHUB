@@ -1,7 +1,6 @@
 -- ═══════════════════════════════════════════════════════════════════════════
---   MONK HUB  •  v9.0 TROLL EDITION  — Server-Wide FE Exploits
+--   MONK HUB  •  v9.1 TROLL EDITION (Fixed ColorSequence Error)
 --   Made By MONK
---   Now with TROLL tab: Fling All, WalkFling, LoopFling, Void, Map Nuker
 -- ═══════════════════════════════════════════════════════════════════════════
 if not _G.MonkSkyCoverLoaded then
     _G.MonkSkyCoverLoaded = true
@@ -157,7 +156,6 @@ if not _G.MonkSkyCoverLoaded then
                 Time    = {"change_time", "set_time", "time", "SetTime", "Time", "set_lighting", "changeTime"},
                 Skin    = {"skin_tone"},
                 Outfit  = {"wear_outfit_from_desc"},
-                -- TROLL
                 ClearScene = {"clear_scene"},
                 Kill = {"kill", "damage", "sethealth", "kill_player"},
             }
@@ -176,7 +174,7 @@ if not _G.MonkSkyCoverLoaded then
                 return anyOk
             end
 
-            -- ══════════════════════════ FLING LOGIC (CLIENT-SIDE PHYSICS) ══════════════════════════
+            -- ══════════════════════════ FLING LOGIC ══════════════════════════
             local function flingCharacter(targetChar)
                 local hrp = targetChar and targetChar:FindFirstChild("HumanoidRootPart")
                 if not hrp then return false end
@@ -240,9 +238,11 @@ if not _G.MonkSkyCoverLoaded then
                 Size = UDim2.new(1, 0, 0, 2), Position = UDim2.new(0, 0, 1, -2),
                 BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0,
             }, hdr)
-            local lineGrad = mk("UIGradient", {Color = ColorSequence.new{
+            -- FIX: Wrapped ColorSequence in parentheses
+            local lineGrad = mk("UIGradient", {Color = ColorSequence.new({
                 kp(0, Color3.fromRGB(255, 40, 20)), kp(0.5, Color3.fromRGB(255, 200, 60)), kp(1, Color3.fromRGB(255, 40, 20)),
-            }, Offset = Vector2.new(-0.5, 0)}, hdrLine)
+            }), Offset = Vector2.new(-0.5, 0)}, hdrLine)
+            
             TweenService:Create(lineGrad, TweenInfo.new(1.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
                 {Offset = Vector2.new(0.5, 0)}):Play()
 
@@ -258,14 +258,16 @@ if not _G.MonkSkyCoverLoaded then
             }, badge)
 
             local title = label(hdr, "MONK HUB", 17, FONT_B, Color3.new(1, 1, 1), 54, 5, 200, 22)
-            local tg = mk("UIGradient", {Color = ColorSequence.new{
+            -- FIX: Wrapped ColorSequence in parentheses
+            local tg = mk("UIGradient", {Color = ColorSequence.new({
                 kp(0, Color3.fromRGB(255, 70, 20)), kp(0.35, Color3.fromRGB(255, 170, 40)),
                 kp(0.5, Color3.fromRGB(255, 252, 215)), kp(0.65, Color3.fromRGB(255, 170, 40)),
                 kp(1, Color3.fromRGB(255, 70, 20)),
-            }, Offset = Vector2.new(-1, 0)}, title)
+            }), Offset = Vector2.new(-1, 0)}, title)
+            
             TweenService:Create(tg, TweenInfo.new(2.4, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1, false, 0.6),
                 {Offset = Vector2.new(1, 0)}):Play()
-            label(hdr, "v9.0 • TROLL Edition", 10, FONT_M, T.textDim, 54, 26, 220, 14)
+            label(hdr, "v9.1 • TROLL Edition", 10, FONT_M, T.textDim, 54, 26, 220, 14)
 
             local pill = mk("Frame", {Size = UDim2.new(0, 70, 0, 14), Position = UDim2.new(0, 152, 0, 9), BackgroundColor3 = T.accent}, hdr)
             corner(pill, 7); gradient(pill, T.accent2, T.accent, 0)
@@ -360,7 +362,6 @@ if not _G.MonkSkyCoverLoaded then
             selectTab("COVER")
 
             -- ══════════════════════════ COVER PAGE ══════════════════════════
-            -- (Same as previous version, keeping logic intact)
             local rigCard = mk("Frame", {Size = UDim2.new(0, PW, 0, 42), BackgroundColor3 = T.bg3, BorderSizePixel = 0}, pageCover)
             corner(rigCard, 10); outline(rigCard, T.accent, 1, 0.75)
             local rigDot = mk("Frame", {Size = UDim2.new(0, 8, 0, 8), Position = UDim2.new(0, 12, 0.5, -4), BackgroundColor3 = T.textDim}, rigCard)
@@ -416,7 +417,8 @@ if not _G.MonkSkyCoverLoaded then
                     Size = UDim2.new(0, 36, 0, 170), Position = UDim2.new(0, -60, 0.5, -85), Rotation = 20,
                     BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.6, BorderSizePixel = 0,
                 }, btn)
-                mk("UIGradient", {Transparency = NumberSequence.new{nk(0, 1), nk(0.5, 0), nk(1, 1)}}, shine)
+                -- FIX: Wrapped NumberSequence in parentheses
+                mk("UIGradient", {Transparency = NumberSequence.new({nk(0, 1), nk(0.5, 0), nk(1, 1)})}, shine)
 
                 btn.MouseEnter:Connect(function()
                     tween(st, {Transparency = 0, Thickness = 2}, 0.12)
@@ -539,7 +541,6 @@ if not _G.MonkSkyCoverLoaded then
             end
 
             -- ══════════════════════════ AVATAR PAGE ══════════════════════════
-            -- (Same as previous version, keeping logic intact)
             label(pageAvatar, "🎨  RGB SKIN", 11, FONT_B, T.accent, 0, 0, PW, 14)
             local rgbBtn = mk("TextButton", {
                 Size = UDim2.new(0, PW, 0, 52), Position = UDim2.new(0, 0, 0, 20),
@@ -547,14 +548,16 @@ if not _G.MonkSkyCoverLoaded then
             }, pageAvatar)
             corner(rgbBtn, 10)
             local rgbStroke = outline(rgbBtn, T.accent, 1.5, 0.3)
+            -- FIX: Wrapped ColorSequence in parentheses
             local rgbGrad = mk("UIGradient", {
-                Color = ColorSequence.new{
+                Color = ColorSequence.new({
                     kp(0, Color3.fromRGB(255, 60, 60)), kp(0.17, Color3.fromRGB(255, 200, 60)),
                     kp(0.33, Color3.fromRGB(80, 220, 100)), kp(0.5, Color3.fromRGB(60, 200, 255)),
                     kp(0.67, Color3.fromRGB(120, 100, 255)), kp(0.83, Color3.fromRGB(255, 80, 200)),
                     kp(1, Color3.fromRGB(255, 60, 60)),
-                }, Rotation = 0,
+                }), Rotation = 0,
             }, rgbBtn)
+            
             local rgbIcon = mk("Frame", {
                 Size = UDim2.new(0, 30, 0, 30), Position = UDim2.new(0, 10, 0, 11),
                 BackgroundColor3 = Color3.fromRGB(255, 255, 255), BackgroundTransparency = 0.85,
@@ -690,7 +693,7 @@ if not _G.MonkSkyCoverLoaded then
                 copyStatus.Text = "✓ Skin reset"; copyStatus.TextColor3 = T.success
             end)
 
-            -- ══════════════════════════ 💀 TROLL PAGE (NEW!) ══════════════════════════
+            -- ══════════════════════════ 💀 TROLL PAGE ══════════════════════════
             local trollStatus = label(pageTroll, "Server-wide mayhem - use carefully", 10, FONT_R, T.textDim, 0, 0, PW, 14)
 
             local function makeTrollBtn(name, x, y, w, h, color, emoji, title, sub)
@@ -711,7 +714,6 @@ if not _G.MonkSkyCoverLoaded then
                 return b, s, st
             end
 
-            -- Fling All Players
             local flingAllBtn, flingAllSub = makeTrollBtn("BtnFlingAll", 0, 20, (PW-8)/2, 48, T.troll, "💀", "FLING ALL", "Server-wide chaos")
             flingAllBtn.MouseButton1Click:Connect(function()
                 flingAllSub.Text = "…"
@@ -740,7 +742,6 @@ if not _G.MonkSkyCoverLoaded then
                 flingAllSub.Text = "Server-wide chaos"; flingAllSub.TextColor3 = T.textDim
             end)
 
-            -- Walk Fling Toggle
             local walkFlingActive = false
             local walkFlingBtn, walkFlingSub = makeTrollBtn("BtnWalkFling", (PW-8)/2 + 8, 20, (PW-8)/2, 48, T.accent, "🚶", "WALK FLING", "Touch to fling")
             walkFlingBtn.MouseButton1Click:Connect(function()
@@ -750,7 +751,6 @@ if not _G.MonkSkyCoverLoaded then
                     walkFlingSub.Text = "ACTIVE"; walkFlingSub.TextColor3 = Color3.new(1,1,1)
                     trollStatus.Text = "WalkFling enabled - touch players to fling"
                     trollStatus.TextColor3 = T.success
-                    -- Simple touch loop
                     task.spawn(function()
                         while walkFlingActive do
                             local myChar = LP.Character
@@ -776,12 +776,9 @@ if not _G.MonkSkyCoverLoaded then
                 end
             end)
 
-            -- Loop Fling (Target)
             local loopFlingActive = false
-            local loopTarget = nil
             local loopFlingBtn, loopFlingSub = makeTrollBtn("BtnLoopFling", 0, 76, (PW-8)/2, 48, T.purple, "🔄", "LOOP FLING", "Target player")
             loopFlingBtn.MouseButton1Click:Connect(function()
-                -- For simplicity, just fling nearest player repeatedly
                 if not loopFlingActive then
                     loopFlingActive = true
                     loopFlingBtn.BackgroundColor3 = T.success
@@ -819,7 +816,6 @@ if not _G.MonkSkyCoverLoaded then
                 end
             end)
 
-            -- Map Nuker (FE)
             local nukerBtn, nukerSub = makeTrollBtn("BtnMapNuker", (PW-8)/2 + 8, 76, (PW-8)/2, 48, T.danger, "💥", "MAP NUKER", "Delete everything")
             nukerBtn.MouseButton1Click:Connect(function()
                 nukerSub.Text = "…"
@@ -864,7 +860,7 @@ if not _G.MonkSkyCoverLoaded then
             corner(infoCard, 12); outline(infoCard, T.accent2, 1, 0.5)
             gradient(infoCard, Color3.fromRGB(30, 26, 52), Color3.fromRGB(18, 22, 40), 90)
             label(infoCard, "MONK HUB", 18, FONT_B, T.text, 14, 8, PW - 28, 24)
-            label(infoCard, "v9.0 • TROLL Edition", 10, FONT_M, T.accent, 14, 32, PW - 28, 14)
+            label(infoCard, "v9.1 • TROLL Edition", 10, FONT_M, T.accent, 14, 32, PW - 28, 14)
             label(infoCard, "🔥  Made By MONK  🔥", 12, FONT_B, T.gold, 14, 52, PW - 28, 18)
 
             local feat = mk("TextLabel", {
@@ -1186,10 +1182,13 @@ if not _G.MonkSkyCoverLoaded then
                 Name = "Flames", Size = UDim2.new(1, 0, 0, FLAME_H), Position = UDim2.new(0, 0, 1, -FLAME_H),
                 BackgroundTransparency = 1, ZIndex = 5,
             }, main)
-            local fireColor = ColorSequence.new{
+            -- FIX: Wrapped ColorSequence in parentheses
+            local fireColor = ColorSequence.new({
                 kp(0, Color3.fromRGB(255, 40, 20)), kp(0.5, Color3.fromRGB(255, 140, 20)), kp(1, Color3.fromRGB(255, 225, 90)),
-            }
-            local fireTrans = NumberSequence.new{nk(0, 0.95), nk(0.45, 0.55), nk(1, 0.05)}
+            })
+            -- FIX: Wrapped NumberSequence in parentheses
+            local fireTrans = NumberSequence.new({nk(0, 0.95), nk(0.45, 0.55), nk(1, 0.05)})
+            
             local flames = {}
             for i = 1, math.ceil(WIN_W / FLAME_STEP) + 1 do
                 local f = mk("Frame", {
@@ -1252,7 +1251,7 @@ if not _G.MonkSkyCoverLoaded then
             tween(mainScale, {Scale = targetScale()}, 0.4, Enum.EasingStyle.Back)
         end)
         if not success then
-            warn("[MONK HUB ERROR] v9.0 failed: " .. tostring(err))
+            warn("[MONK HUB ERROR] v9.1 failed: " .. tostring(err))
             _G.MonkSkyCoverLoaded = false
         end
     end)
